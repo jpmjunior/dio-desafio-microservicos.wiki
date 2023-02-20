@@ -1,0 +1,18 @@
+# Bem vindo à wiki do repositório dio-desafio-microservicos!
+
+## Introdução
+Para simular o cenário proposto neste desafio, foram implementados 3 VMs no VirtualBox com SO Ubuntu Server 22.04.1 LTS (instalação mínima). As VMs foram chamadas de `ubuntu1`, `ubuntu2` e `ubuntu3` respectivamente, e suas placas de redes foram configuradas em modo brigde para entrarem na mesma rede da máquina hospedeira (Windows 10 Pro).
+
+## Pré-configuração das VMs
+Após concluir a instalação do SO no `ubuntu1` foi criado um snapshot com a instalação limpa e posteriormente foram feitos os clones das VMs `ubuntu2` e `ubuntu3`. Os clones foram feitos com opção de geração de novos MACs para as interfaces de rede habilitada. Também foi necessário atualizar o hostname das VMs clonadas usando o seguinte procedimento:
+1. Atualizar com o novo hostname:
+```bash
+sudo nano /etc/hostname
+```
+2. Atualizar onde aparece o hostname antigo:
+```bash
+sudo nano /etc/hosts
+```
+3. Reiniciar a VM
+
+## Script IaC
