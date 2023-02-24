@@ -43,11 +43,12 @@ Neste momento vc já deve ser capaz de testar a aplicação, acesse o IP do seu 
     - Três servidores ubuntu ligados;
     - Docker instalado em todas as máquinas;
     - Servidores na mesma rede local com IPs anotados (você pode checar com `ip a`).
-2. Configuração dos IPs no arquivo de configuração do proxy Nginx, comando para editar:
+2. Certifique-se de estar conectado na máquina principal, no meu caso: `ubuntu1`.
+3. Configure os IPs no arquivo de configuração do proxy Nginx, comando para editar:
 ```bash
 nano /var/lib/docker/volumes/app/_data/nginx.conf
 ```
-3. Edite com os IPs correspondentes aos seus servidores, no meu caso estou usando 192.168.0.11, 192.168.0.12 e 192.168.0.13:
+4. Edite com os IPs correspondentes aos seus servidores, no meu caso estou usando 192.168.0.11, 192.168.0.12 e 192.168.0.13. Observe que o proxy irá "escutar" na porta 4500, quando formos acessar através do cluster precisaremos lembras disto.
 ```text
 http {
    
@@ -66,15 +67,38 @@ http {
 
 }
 ```
-4. Baixe o script:
+5. Baixe o script:
 ```bash
 wget https://github.com/jpmjunior/dio-desafio-microservicos/raw/main/iac-manager.sh
 ```
-5. Dê permissão de execução:
+6. Dê permissão de execução:
 ```bash
 chmod +x iac-manager.sh
 ```
-6. Execute o script:
+7. Execute o script:
 ```bash
 ./iac-manager.sh
+```
+8. No meio da execução do script você será alertado que precisa executar um comando nas outras máquinas do cluster (Workers Nodes). O comando será sugerido pelo próprio Docker e inicia com `docker swarm join ...`. Execute este comando nos outros dois servidores para incluí-los no cluster.
+9. Volte para o servidor principal e continue a execução do script digitando qualquer tecla. A final um serviço clusterizado será iniciado com 10 container distribuídos entre as máquinas do cluster, espere alguns minutos até que tudo fique pronto.
+10. Por fim você deve executar o script `iac-workers.sh` somente nas máquinas definidas como Workers Nodes, no meu caso `ubuntu2`e `ubuntu3`. Para isso execute os seguintes passos.
+11. Baixe o script:
+```bash
+wget https://github.com/jpmjunior/dio-desafio-microservicos/raw/main/iac-workers.sh
+```
+12. Atualize o IP do servidor principal (Manager Node). Comando para editar:
+```bash
+nano iac-workers.sh
+```
+13. Edite com o IP correspondente do seu Manager Node, no meu caso é o 192.168.0.11:
+```bash
+mount -o v3 192.168.0.11:/var/lib/docker/volumes/app/_data /var/lib/docker/volumes/app/_data
+```
+12. Dê permissão de execução:
+```bash
+chmod +x iac-workers.sh
+```
+13. Execute o script:
+```bash
+./iac-workers.sh
 ```
