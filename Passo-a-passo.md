@@ -102,3 +102,27 @@ chmod +x iac-workers.sh
 ```bash
 ./iac-workers.sh
 ```
+
+## Teste do serviço clusterizado
+Agora que você conluiu toda a configuração dos servidores, é hora de testar, para isso, precisaremos acessar o web-server através do proxy configurado. Portanto abra seu browser e digite o IP do servidor principal, onde está hospedado o proxy, seguido da porta 4500, configurada lá no arquivo nginx, estão lembrados? Segue um print de exemplo:  
+
+![App clusterizado](https://images2.imgbox.com/53/6b/wQk2YbvO_o.png)  
+
+E para confirmar que realmente o cluster está funcionando podemos acessar o banco de dados para confirmar. Existem várias formas de fazer isso inclusive com ferramentas gráficas como a demostrada pelo professor na video-aula, mas aqui no meu caso estou usando o MySQL por linha de comando que precisa estar instala previamente na sua máquina, seguem os passos:
+1. Acesse o banco de dados com o seguinte comando, lebre que o MySQL ficou hospedado no servidor pricipal e você precisará do IP dele, no meu caso é o 192.168.0.11 e o nome do banco que foi defido como `meubanco` pelo professor:
+```bash
+mysql -u root -p -h 192.168.0.11 meubanco
+```
+2. Digite a senha do banco de dados, no meu caso mantive como `Senha123`.
+3. Já logado dentro do banco, digite:
+```sql
+select * from dados;
+```
+Você deverá ter uma saída semelhante como a minha mostrada a seguir:  
+
+![BD](https://images2.imgbox.com/e4/11/2Fd3KD52_o.png)  
+
+Observe na última coluna, os 5 primeiros registros foram feitos com a aplicação em modo stand-alone, por isso o nome do host se repete. Já nos registros seguintes as inserções foram feitas com a aplicação em modo clusterizado, o proxy distribuiu as requisições entre os 3 servidores, e o Docker Swarm distribuiu ainda mais, entre os 10 containers criados.  
+Então é isso pessoal, aprendi muito com este desafio prático do Bootcamp Linux do Zero da [DIO](https:dio.me) e agradeço a oportunidade a toda a equipe da DIO e principalmente ao professor Denilson Bonatti que nos conduziu nessa jornada.
+
+
