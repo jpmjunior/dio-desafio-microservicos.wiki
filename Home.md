@@ -24,3 +24,4 @@ Foram criados 4 scripts Iac para automatização do deploy da aplicação:
 2. iac-alone.sh -> Deploy da aplicação em modo stand-alone, ou seja, apenas 1 container executando o web server, cluster desativado;
 3. iac-manager.sh -> Configuração do Manager Node e inicialização do Cluster Docker Swarm; e
 4. iac-workers.sh -> Configuração dos Workers Nodes.
+Veja o [passo a passo](https://github.com/jpmjunior/dio-desafio-microservicos/wiki/Passo-a-passo) de como executá-los!
